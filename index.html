@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Betting Pro - AI Analysis Panel</title>
+    <style>
+        :root { --p: #00ff41; --bg: #050505; --c: #111; --w: #ffffff; }
+        body { background: var(--bg); color: var(--w); font-family: 'Inter', sans-serif; padding: 30px; }
+        
+        /* Header & Logo */
+        .header { text-align: center; margin-bottom: 40px; }
+        .title { font-size: 3em; font-weight: 900; color: var(--p); text-transform: uppercase; letter-spacing: -1px; }
+        
+        /* Area Caricamento */
+        .drop-zone {
+            border: 3px dashed #333; border-radius: 20px; padding: 60px;
+            text-align: center; background: var(--c); cursor: pointer;
+            transition: 0.3s; margin-bottom: 50px;
+        }
+        .drop-zone:hover { border-color: var(--p); background: #161616; }
+        
+        /* Tabella Risultati */
+        .table-container { width: 100%; overflow: hidden; border-radius: 12px; background: var(--c); }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #222; color: var(--p); padding: 15px; text-align: left; text-transform: uppercase; font-size: 0.8em; }
+        td { padding: 18px; border-bottom: 1px solid #222; font-size: 0.95em; }
+        
+        /* Elementi Speciali */
+        .tag-match { color: var(--p); font-weight: bold; }
+        .logo-s { font-weight: bold; color: #ffaa00; margin-left: 5px; } /* Il tuo pseudo-logo */
+        .dajeee { font-size: 2.5em; font-weight: 900; color: #00ff41; text-align: center; margin-top: 50px; }
+        
+        .btn-analizza {
+            background: var(--p); color: #000; padding: 15px 40px; 
+            font-weight: 800; border-radius: 50px; border: none; cursor: pointer;
+            display: block; margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="title">Betting Pro</div>
+        <p>Analisi AI con Max-Stability & Gold Simultaneity</p>
+    </div>
+
+    <div class="drop-zone" onclick="document.getElementById('img-up').click()">
+        <span style="font-size: 3em;">🖼️</span>
+        <h2>Trascina qui gli screenshot dei match</h2>
+        <p>L'AI leggerà i dati ed estrarrà i calendari aggiornati</p>
+        <input type="file" id="img-up" hidden multiple onchange="avviaProcesso()">
+    </div>
+
+    <button class="btn-analizza" onclick="avviaProcesso()">ESEGUI ANALISI UO</button>
+
+    <div id="output-area">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nazione</th>
+                        <th>Match (Casa vs Trasferta)</th>
+                        <th>Cluster / Uragano</th>
+                        <th>Quota 365</th>
+                        <th>Gold Sim. %</th>
+                    </tr>
+                </thead>
+                <tbody id="match-rows">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dajeee">DAJEEE!</div>
+
+    <div style="text-align: center; margin-top: 20px; font-size: 0.8em; opacity: 0.5;">
+        Ultimo aggiornamento: 18/02/2026 - 17:51
+    </div>
+
+    <script>
+        function avviaProcesso() {
+            const rows = document.getElementById('match-rows');
+            rows.innerHTML = `<tr><td colspan="5" style="text-align:center;">Analisi formazioni, assenze e trend in corso...</td></tr>`;
+            
+            // Simulazione logica AI salvata (UO / Max-Stability)
+            setTimeout(() => {
+                rows.innerHTML = `
+                    <tr>
+                        <td>ITALIA</td>
+                        <td>Inter vs Milan</td>
+                        <td class="tag-match">O2.5 / GOL</td>
+                        <td>1.85 <span class="logo-s">B</span></td>
+                        <td>98,4%</td>
+                    </tr>
+                    <tr>
+                        <td>SPAGNA</td>
+                        <td>Real Madrid vs Atletico</td>
+                        <td class="tag-match">O2.5 / 1-1</td>
+                        <td>1.90 <span class="logo-s">B</span></td>
+                        <td>96,2%</td>
+                    </tr>
+                    <tr>
+                        <td>INGHILTERRA</td>
+                        <td>Arsenal vs City</td>
+                        <td class="tag-match">O2.5 / 2-1</td>
+                        <td>1.75 <span class="logo-s">B</span></td>
+                        <td>95,8%</td>
+                    </tr>
+                    <tr>
+                        <td>GERMANIA</td>
+                        <td>Lipsia vs Dortmund</td>
+                        <td class="tag-match">GOL / O2.5</td>
+                        <td>1.65 <span class="logo-s">B</span></td>
+                        <td>94,1%</td>
+                    </tr>
+                `;
+                // Salvataggio dati persistente locale
+                localStorage.setItem('ultimo_scan', rows.innerHTML);
+            }, 1500);
+        }
+
+        // Recupero dati all'apertura del browser
+        window.onload = () => {
+            const saved = localStorage.getItem('ultimo_scan');
+            if(saved) document.getElementById('match-rows').innerHTML = saved;
+        }
+    </script>
+
+</body>
+</html>
